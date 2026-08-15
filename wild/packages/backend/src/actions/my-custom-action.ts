@@ -7,32 +7,24 @@ import path from 'path';
  * in the temporary workspace.
  */
 export function createMyCustomAction() {
-  return createTemplateAction<{
-    filename: string;
-    content?: string;
-  }>({
+  return createTemplateAction({
     id: 'my:custom:action',
     description: 'Creates a new file in the scaffolder temporary workspace',
     schema: {
       input: {
-        type: 'object',
-        required: ['filename'],
-        properties: {
-          filename: {
-            title: 'Filename',
+        filename: z =>
+          z.string({
             description: 'The name or relative path of the file to create in the workspace',
-            type: 'string',
-          },
-          content: {
-            title: 'File Content',
+          }),
+        content: z =>
+          z.string({
             description: 'The text content to write into the file',
-            type: 'string',
-          },
-        },
+          }).optional(),
       },
     },
     async handler(ctx) {
-      const { filename, content = 'File created by my:custom:action' } = ctx.input;
+      const filename = ctx.input.filename;
+      const content = ctx.input.content ?? 'File created by my:custom:action';
 
       if (!filename || typeof filename !== 'string') {
         throw new Error('Filename input is required and must be a string');

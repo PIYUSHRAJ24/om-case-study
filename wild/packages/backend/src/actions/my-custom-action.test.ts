@@ -10,6 +10,7 @@ describe('my:custom:action', () => {
     warn: jest.fn(),
     error: jest.fn(),
     debug: jest.fn(),
+    child: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -30,14 +31,13 @@ describe('my:custom:action', () => {
     const action = createMyCustomAction();
     const filename = 'test-output.txt';
 
-    await action.handler({
+    await (action.handler as any)({
       input: { filename },
       workspacePath: tmpDir,
-      logger: mockLogger as any,
-      logStream: {} as any,
+      logger: mockLogger,
+      checkpoint: jest.fn(),
       output: jest.fn(),
       createTemporaryDirectory: jest.fn(),
-      checkpoint: jest.fn(),
       getInitiatorCredentials: jest.fn(),
       secrets: {},
     });
@@ -53,14 +53,13 @@ describe('my:custom:action', () => {
     const filename = 'nested/dir/custom-file.json';
     const customContent = JSON.stringify({ status: 'ok', generatedBy: 'Backstage Scaffolder' });
 
-    await action.handler({
+    await (action.handler as any)({
       input: { filename, content: customContent },
       workspacePath: tmpDir,
-      logger: mockLogger as any,
-      logStream: {} as any,
+      logger: mockLogger,
+      checkpoint: jest.fn(),
       output: jest.fn(),
       createTemporaryDirectory: jest.fn(),
-      checkpoint: jest.fn(),
       getInitiatorCredentials: jest.fn(),
       secrets: {},
     });
