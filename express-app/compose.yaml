@@ -1,1 +1,11 @@
-# Add code here
+services:
+  express-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: express-app
+    ports:
+      - "4567:4567"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

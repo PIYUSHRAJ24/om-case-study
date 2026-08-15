@@ -1,0 +1,42 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-template
+kind: Template
+metadata:
+  name: example-custom-action-template
+  title: Example Custom Action Template
+  description: An example template executing only the custom action 'my:custom:action' to create a file in the workspace
+spec:
+  owner: user:guest
+  type: service
+
+  # These parameters gather user input for the template execution
+  parameters:
+    - title: Create File in Workspace
+      required:
+        - filename
+      properties:
+        filename:
+          title: Filename
+          type: string
+          description: Relative path and name of the file to create in the workspace
+          ui:autofocus: true
+        content:
+          title: File Content
+          type: string
+          description: Content to write into the newly created file
+          default: 'Hello from my:custom:action in Backstage!'
+
+  # Exactly ONE execution step: my:custom:action
+  steps:
+    - id: create-file
+      name: Create Workspace File
+      action: my:custom:action
+      input:
+        filename: ${{ parameters.filename }}
+        content: ${{ parameters.content }}
+
+  # Outputs displayed to the user upon successful execution
+  output:
+    text:
+      - title: Execution Complete
+        content: 'File ${{ parameters.filename }} created successfully via my:custom:action.'
